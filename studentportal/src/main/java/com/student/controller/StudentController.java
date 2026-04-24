@@ -13,26 +13,26 @@ import com.emp.dao.EmployeeDao;
 import com.emp.model.Employee;
 
 @Controller
-public class EmployeeController {
+public class StudentController {
 
 	@Autowired
 	EmployeeDao dao;
 
 	@RequestMapping("/index")
 	public String home(Model model) {
-		List<Employee> list = dao.getEmployees();
+		List<Student> list = dao.getStudents();
 		model.addAttribute("list", list);
 		return "index";
 	}
 
-	@RequestMapping("/empform")
+	@RequestMapping("/studentform")
 	public String showForm(Model model) {
-		model.addAttribute("employee", new Employee());
-		return "add_emp";
+		model.addAttribute("student", new Student());
+		return "add_student";
 	}
 
 	@RequestMapping(value = "/add", method = RequestMethod.POST)
-	public String addEmp(@ModelAttribute("employee") Employee emp) {
+	public String addStudent(@ModelAttribute("student") Student student) {
 		dao.save(emp);
 		return "redirect:/index";
 	}
